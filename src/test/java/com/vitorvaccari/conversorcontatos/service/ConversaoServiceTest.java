@@ -34,7 +34,7 @@ public class ConversaoServiceTest {
 
             Row cabecalho = aba.createRow(0);
             cabecalho.createCell(0).setCellValue("Nome");
-            cabecalho.createCell(0).setCellValue("Telefone");
+            cabecalho.createCell(1).setCellValue("Telefone");
 
             int numeroDaLinha = 1;
             for (Contato contato : contatos) {
@@ -65,7 +65,10 @@ public class ConversaoServiceTest {
         assertEquals(0, resultado.telefoneInvalido());
 
         assertTrue(resultado.vcf().contains("FN:João"));
+        assertTrue(resultado.vcf().contains("TEL;TYPE=CELL:+5531999990001"));
+
         assertTrue(resultado.vcf().contains("FN:Maria"));
+        assertTrue(resultado.vcf().contains("TEL;TYPE=CELL:+5531999990002"));
     }
 
 }

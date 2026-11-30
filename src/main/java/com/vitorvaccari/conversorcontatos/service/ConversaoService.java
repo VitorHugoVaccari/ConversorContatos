@@ -2,12 +2,16 @@ package com.vitorvaccari.conversorcontatos.service;
 
 import java.io.IOException;
 import java.io.InputStream;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Optional;
 
 import org.springframework.stereotype.Service;
 
+import com.vitorvaccari.conversorcontatos.model.Contato;
 import com.vitorvaccari.conversorcontatos.model.ResultadoConversao;
 
-@Service 
+@Service
 public class ConversaoService {
     private final LeitorPlanilhaService leitorPlanilha;
     private final NomeNormalizer nomeNormalizer;
@@ -15,17 +19,30 @@ public class ConversaoService {
     private final VcfGeradorService vcfGerador;
 
     public ConversaoService(LeitorPlanilhaService leitorPlanilha, NomeNormalizer nomeNormalizer,
-            TelefoneNormalizer telefoneNormalizer, VcfGeradorService vcfgerador) {
+            TelefoneNormalizer telefoneNormalizer, VcfGeradorService vcfGerador) {
 
         this.leitorPlanilha = leitorPlanilha;
         this.nomeNormalizer = nomeNormalizer;
         this.telefoneNormalizer = telefoneNormalizer;
-        this.vcfGerador = vcfgerador;
+        this.vcfGerador = vcfGerador;
 
     }
 
     public ResultadoConversao converter(InputStream arquivo) throws IOException {
-        return null;
+
+        List<Contato> contatosBrutos = leitorPlanilha.ler(arquivo);
+        List<Contato> contatosLimpos = new ArrayList<>();
+
+        for (Contato contatoBruto : contatosBrutos) {
+            Optional<String> nome = nomeNormalizer.normalizar(contatoBruto.nome());
+            Optional<String> telefone = telefoneNormalizer.normalizar(contatoBruto.telefone());
+
+            contatosLimpos.add(new Contato(nome.get(), telefone.get()));
+        }
+
+        String vcfs = vcfGerador.gerar(contatosLimpos);
+
+        return new ResultadoConversao(vcfs, contatosLimpos.size(), 0, 0, 0);
     }
 
 }
