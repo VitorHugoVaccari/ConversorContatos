@@ -33,16 +33,36 @@ public class ConversaoService {
         List<Contato> contatosBrutos = leitorPlanilha.ler(arquivo);
         List<Contato> contatosLimpos = new ArrayList<>();
 
+        int semNome = 0;
+        int telefoneInvalido = 0;
+        int semNomeETelefoneInvalido = 0;
+
         for (Contato contatoBruto : contatosBrutos) {
             Optional<String> nome = nomeNormalizer.normalizar(contatoBruto.nome());
             Optional<String> telefone = telefoneNormalizer.normalizar(contatoBruto.telefone());
+
+            if (nome.isEmpty() && telefone.isEmpty()) {
+                semNome++;
+                telefoneInvalido++;
+                semNomeETelefoneInvalido++;
+                continue;
+
+            } else if (nome.isEmpty()) {
+                semNome++;
+                continue;
+
+            } else if (telefone.isEmpty()) {
+                telefoneInvalido++;
+                continue;
+            }
 
             contatosLimpos.add(new Contato(nome.get(), telefone.get()));
         }
 
         String vcfs = vcfGerador.gerar(contatosLimpos);
 
-        return new ResultadoConversao(vcfs, contatosLimpos.size(), 0, 0, 0);
+        return new ResultadoConversao(vcfs, contatosLimpos.size(), 0, semNome, telefoneInvalido,
+                semNomeETelefoneInvalido);
     }
 
 }
