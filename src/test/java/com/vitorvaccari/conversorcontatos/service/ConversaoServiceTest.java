@@ -54,7 +54,8 @@ public class ConversaoServiceTest {
 
     @Test
     void deveAceitarDoisContatos() throws Exception {
-        List<Contato> contatos = List.of(new Contato("João", "(31) 99999-0001"),
+        List<Contato> contatos = List.of(
+                new Contato("João", "(31) 99999-0001"),
                 new Contato("Maria", "(31) 99999-0002"));
 
         ResultadoConversao resultado = servico.converter(planilhaContatos(contatos));
@@ -64,7 +65,7 @@ public class ConversaoServiceTest {
         assertEquals(0, resultado.duplicados());
         assertEquals(0, resultado.semNome());
         assertEquals(0, resultado.telefoneInvalido());
-        assertEquals(0, resultado.semNomeEtelefoneInvalido());
+        assertEquals(0, resultado.semNomeETelefoneInvalido());
 
         assertTrue(resultado.vcf().contains("FN:João"));
         assertTrue(resultado.vcf().contains("TEL;TYPE=CELL:+5531999990001"));
@@ -75,7 +76,8 @@ public class ConversaoServiceTest {
 
     @Test
     void deveTratarNumeroDeContatoInvalido() throws Exception {
-        List<Contato> contatos = List.of(new Contato("João", "(31) 99999-0001"),
+        List<Contato> contatos = List.of(
+                new Contato("João", "(31) 99999-0001"),
                 new Contato("Maria", "abc"));
 
         ResultadoConversao resultado = servico.converter(planilhaContatos(contatos));
@@ -85,7 +87,7 @@ public class ConversaoServiceTest {
         assertEquals(0, resultado.duplicados());
         assertEquals(0, resultado.semNome());
         assertEquals(1, resultado.telefoneInvalido());
-        assertEquals(0, resultado.semNomeEtelefoneInvalido());
+        assertEquals(0, resultado.semNomeETelefoneInvalido());
 
         assertTrue(resultado.vcf().contains("FN:João"));
         assertTrue(resultado.vcf().contains("TEL;TYPE=CELL:+5531999990001"));
@@ -96,7 +98,8 @@ public class ConversaoServiceTest {
 
     @Test
     void deveTratarContatoSemNome() throws Exception {
-        List<Contato> contatos = List.of(new Contato("João", "(31) 99999-0001"),
+        List<Contato> contatos = List.of(
+                new Contato("João", "(31) 99999-0001"),
                 new Contato("", "(31) 99999-0002"));
 
         ResultadoConversao resultado = servico.converter(planilhaContatos(contatos));
@@ -106,7 +109,7 @@ public class ConversaoServiceTest {
         assertEquals(0, resultado.duplicados());
         assertEquals(1, resultado.semNome());
         assertEquals(0, resultado.telefoneInvalido());
-        assertEquals(0, resultado.semNomeEtelefoneInvalido());
+        assertEquals(0, resultado.semNomeETelefoneInvalido());
 
         assertTrue(resultado.vcf().contains("FN:João"));
         assertTrue(resultado.vcf().contains("TEL;TYPE=CELL:+5531999990001"));
@@ -116,7 +119,8 @@ public class ConversaoServiceTest {
 
     @Test
     void deveTratarContatoSemNomeENumeroInvalido() throws Exception {
-        List<Contato> contatos = List.of(new Contato("João", "(31) 99999-0001"),
+        List<Contato> contatos = List.of(
+                new Contato("João", "(31) 99999-0001"),
                 new Contato("", "abc"));
 
         ResultadoConversao resultado = servico.converter(planilhaContatos(contatos));
@@ -126,10 +130,110 @@ public class ConversaoServiceTest {
         assertEquals(0, resultado.duplicados());
         assertEquals(1, resultado.semNome());
         assertEquals(1, resultado.telefoneInvalido());
-        assertEquals(1, resultado.semNomeEtelefoneInvalido());
+        assertEquals(1, resultado.semNomeETelefoneInvalido());
 
         assertTrue(resultado.vcf().contains("FN:João"));
         assertTrue(resultado.vcf().contains("TEL;TYPE=CELL:+5531999990001"));
+    }
+
+    @Test
+    void deveTratarContatoDuplicado() throws Exception {
+        List<Contato> contatos = List.of(
+                new Contato("João", "(31) 99999-0001"),
+                new Contato("João Silva", "31999990001"));
+
+        ResultadoConversao resultado = servico.converter(planilhaContatos(contatos));
+
+        assertEquals(1, resultado.gerados());
+
+        assertEquals(1, resultado.duplicados());
+        assertEquals(0, resultado.semNome());
+        assertEquals(0, resultado.telefoneInvalido());
+        assertEquals(0, resultado.semNomeETelefoneInvalido());
+
+        assertTrue(resultado.vcf().contains("FN:João"));
+        assertTrue(resultado.vcf().contains("TEL;TYPE=CELL:+5531999990001"));
+
+        assertFalse(resultado.vcf().contains("João Silva"));
+    }
+
+    @Test
+    void deveManterOPrimeiroContatoCasoDuplicado() throws Exception {
+        List<Contato> contatos = List.of(
+                new Contato("Pedro", "(31) 99999-0001"),
+                new Contato("Paulo", "31999990001"));
+
+        ResultadoConversao resultado = servico.converter(planilhaContatos(contatos));
+
+        assertEquals(1, resultado.gerados());
+
+        assertEquals(1, resultado.duplicados());
+        assertEquals(0, resultado.semNome());
+        assertEquals(0, resultado.telefoneInvalido());
+        assertEquals(0, resultado.semNomeETelefoneInvalido());
+
+        assertTrue(resultado.vcf().contains("FN:Pedro"));
+        assertTrue(resultado.vcf().contains("TEL;TYPE=CELL:+5531999990001"));
+
+        assertFalse(resultado.vcf().contains("FN:Paulo"));
+    }
+
+    @Test
+    void deveTratarContatoDuplicadoMasSemNome() throws Exception {
+        List<Contato> contatos = List.of(
+                new Contato("", "(31) 99999-0001"),
+                new Contato("João", "(31) 99999-0001"));
+
+        ResultadoConversao resultado = servico.converter(planilhaContatos(contatos));
+
+        assertEquals(1, resultado.gerados());
+
+        assertEquals(0, resultado.duplicados());
+        assertEquals(1, resultado.semNome());
+        assertEquals(0, resultado.telefoneInvalido());
+        assertEquals(0, resultado.semNomeETelefoneInvalido());
+
+        assertTrue(resultado.vcf().contains("FN:João"));
+        assertTrue(resultado.vcf().contains("TEL;TYPE=CELL:+5531999990001"));
+
+    }
+
+    @Test
+    void testeParaTodosOsCasos() throws Exception {
+        List<Contato> contatos = List.of(
+                new Contato("João", "(31) 99999-9999"),
+
+                new Contato("Maria", "(31) 99999-0001"),
+                new Contato("Mariana", "31999990001"),
+
+                new Contato("", "(31) 99999-0000"),
+                new Contato("Paulo", "(31) 99999-0000"),
+
+                new Contato("Pedro", "abc"),
+
+                new Contato("", "abc"));
+
+        ResultadoConversao resultado = servico.converter(planilhaContatos(contatos));
+
+        assertEquals(3, resultado.gerados());
+
+        assertEquals(1, resultado.duplicados());
+        assertEquals(2, resultado.semNome());
+        assertEquals(2, resultado.telefoneInvalido());
+        assertEquals(1, resultado.semNomeETelefoneInvalido());
+
+        assertTrue(resultado.vcf().contains("FN:João"));
+        assertTrue(resultado.vcf().contains("TEL;TYPE=CELL:+5531999999999"));
+
+        assertTrue(resultado.vcf().contains("FN:Maria"));
+        assertTrue(resultado.vcf().contains("TEL;TYPE=CELL:+5531999990001"));
+
+        assertTrue(resultado.vcf().contains("FN:Paulo"));
+        assertTrue(resultado.vcf().contains("TEL;TYPE=CELL:+5531999990000"));
+
+        assertFalse(resultado.vcf().contains("FN:Mariana"));
+        assertFalse(resultado.vcf().contains("FN:Pedro"));
+
     }
 
 }

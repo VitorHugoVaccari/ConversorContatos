@@ -3,8 +3,10 @@ package com.vitorvaccari.conversorcontatos.service;
 import java.io.IOException;
 import java.io.InputStream;
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Optional;
+import java.util.Set;
 
 import org.springframework.stereotype.Service;
 
@@ -33,9 +35,12 @@ public class ConversaoService {
         List<Contato> contatosBrutos = leitorPlanilha.ler(arquivo);
         List<Contato> contatosLimpos = new ArrayList<>();
 
+        int duplicados = 0;
         int semNome = 0;
         int telefoneInvalido = 0;
         int semNomeETelefoneInvalido = 0;
+
+        Set<String> telefonesVistos = new HashSet<>();
 
         for (Contato contatoBruto : contatosBrutos) {
             Optional<String> nome = nomeNormalizer.normalizar(contatoBruto.nome());
@@ -56,12 +61,18 @@ public class ConversaoService {
                 continue;
             }
 
+            if (!telefonesVistos.add(telefone.get())) {
+                duplicados++;
+                continue;
+            }
+
             contatosLimpos.add(new Contato(nome.get(), telefone.get()));
         }
 
         String vcfs = vcfGerador.gerar(contatosLimpos);
+        int gerados = contatosLimpos.size();
 
-        return new ResultadoConversao(vcfs, contatosLimpos.size(), 0, semNome, telefoneInvalido,
+        return new ResultadoConversao(vcfs, gerados, duplicados, semNome, telefoneInvalido,
                 semNomeETelefoneInvalido);
     }
 
