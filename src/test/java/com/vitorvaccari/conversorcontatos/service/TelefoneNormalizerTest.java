@@ -29,7 +29,7 @@ public class TelefoneNormalizerTest {
 
     @Test
     void deveNormalizarTelefoneComParentesesTracoESemONonoDigito() {
-        assertEquals(Optional.of("+5531999999999"), normalizer.normalizar("(31) 99999-9999"));
+        assertEquals(Optional.of("+553199999999"), normalizer.normalizar("(31) 9999-9999"));
     }
 
     @Test
