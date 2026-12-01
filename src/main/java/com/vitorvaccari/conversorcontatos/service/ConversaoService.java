@@ -50,23 +50,19 @@ public class ConversaoService {
                 semNome++;
                 telefoneInvalido++;
                 semNomeETelefoneInvalido++;
-                continue;
 
             } else if (nome.isEmpty()) {
                 semNome++;
-                continue;
 
             } else if (telefone.isEmpty()) {
                 telefoneInvalido++;
-                continue;
-            }
 
-            if (!telefonesVistos.add(telefone.get())) {
+            } else if (!telefonesVistos.add(telefone.get())) {
                 duplicados++;
-                continue;
-            }
 
-            contatosLimpos.add(new Contato(nome.get(), telefone.get()));
+            } else {
+                contatosLimpos.add(new Contato(nome.get(), telefone.get()));
+            }
         }
 
         String vcfs = vcfGerador.gerar(contatosLimpos);
