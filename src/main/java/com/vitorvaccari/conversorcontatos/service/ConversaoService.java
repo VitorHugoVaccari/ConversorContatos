@@ -10,6 +10,7 @@ import java.util.Set;
 
 import org.springframework.stereotype.Service;
 
+import com.vitorvaccari.conversorcontatos.exception.PlanilhaVaziaException;
 import com.vitorvaccari.conversorcontatos.model.Contato;
 import com.vitorvaccari.conversorcontatos.model.ResultadoConversao;
 
@@ -33,6 +34,11 @@ public class ConversaoService {
     public ResultadoConversao converter(InputStream arquivo) throws IOException {
 
         List<Contato> contatosBrutos = leitorPlanilha.ler(arquivo);
+
+        if (contatosBrutos.isEmpty()) {
+            throw new PlanilhaVaziaException("A planilha não tem nenhum contato");
+        }
+
         List<Contato> contatosLimpos = new ArrayList<>();
 
         int duplicados = 0;
@@ -63,6 +69,10 @@ public class ConversaoService {
             } else {
                 contatosLimpos.add(new Contato(nome.get(), telefone.get()));
             }
+        }
+
+        if (contatosLimpos.isEmpty()) {
+            throw new PlanilhaVaziaException("Nenhum contato válido foi encontrado na planilha");
         }
 
         String vcfs = vcfGerador.gerar(contatosLimpos);

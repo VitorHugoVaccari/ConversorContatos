@@ -2,6 +2,7 @@ package com.vitorvaccari.conversorcontatos.service;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.io.ByteArrayInputStream;
@@ -17,6 +18,7 @@ import org.apache.poi.xssf.usermodel.XSSFWorkbook;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
+import com.vitorvaccari.conversorcontatos.exception.PlanilhaVaziaException;
 import com.vitorvaccari.conversorcontatos.model.Contato;
 import com.vitorvaccari.conversorcontatos.model.ResultadoConversao;
 
@@ -199,7 +201,7 @@ public class ConversaoServiceTest {
     }
 
     @Test
-    void testeParaTodosOsCasos() throws Exception {
+    void deveFuncionarComTodosOsTiposDeContato() throws Exception {
         List<Contato> contatos = List.of(
                 new Contato("João", "(31) 99999-9999"),
 
@@ -222,6 +224,9 @@ public class ConversaoServiceTest {
         assertEquals(2, resultado.telefoneInvalido());
         assertEquals(1, resultado.semNomeETelefoneInvalido());
 
+        assertEquals(contatos.size(), resultado.gerados() + resultado.duplicados() + resultado.semNome()
+                + resultado.telefoneInvalido() - resultado.semNomeETelefoneInvalido());
+
         assertTrue(resultado.vcf().contains("FN:João"));
         assertTrue(resultado.vcf().contains("TEL;TYPE=CELL:+5531999999999"));
 
@@ -236,4 +241,27 @@ public class ConversaoServiceTest {
 
     }
 
+    @Test
+    void deveFalharQuandoNaoHaContatos() throws Exception {
+        InputStream vazia = planilhaContatos(List.of());
+
+        PlanilhaVaziaException erro = assertThrows(PlanilhaVaziaException.class, () -> servico.converter(vazia));
+
+        assertEquals("A planilha não tem nenhum contato", erro.getMessage());
+    }
+
+    @Test
+    void deveFalharQuandoNaoHaContatosValidos() throws Exception {
+        List<Contato> contatos = List.of(
+                new Contato(" ", "a"),
+                new Contato("  ", "ab"),
+                new Contato("   ", "abc"));
+
+        InputStream planilha = planilhaContatos(contatos);
+
+        PlanilhaVaziaException erro = assertThrows(PlanilhaVaziaException.class,
+                () -> servico.converter(planilha));
+
+        assertEquals("Nenhum contato válido foi encontrado na planilha", erro.getMessage());
+    }
 }
