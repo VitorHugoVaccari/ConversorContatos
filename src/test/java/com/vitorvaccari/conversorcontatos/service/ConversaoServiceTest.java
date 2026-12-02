@@ -251,17 +251,21 @@ public class ConversaoServiceTest {
     }
 
     @Test
-    void deveFalharQuandoNaoHaContatosValidos() throws Exception {
+    void deveDevolverResumoComZeroGeradosQuandoNenhumContatoValido() throws Exception {
         List<Contato> contatos = List.of(
                 new Contato(" ", "a"),
                 new Contato("  ", "ab"),
                 new Contato("   ", "abc"));
 
-        InputStream planilha = planilhaContatos(contatos);
+        ResultadoConversao resultado = servico.converter(planilhaContatos(contatos));
 
-        PlanilhaVaziaException erro = assertThrows(PlanilhaVaziaException.class,
-                () -> servico.converter(planilha));
+        assertEquals(0, resultado.gerados());
 
-        assertEquals("Nenhum contato válido foi encontrado na planilha", erro.getMessage());
+        assertEquals("", resultado.vcf());
+        assertEquals(0, resultado.duplicados());
+        assertEquals(3, resultado.semNome());
+        assertEquals(3, resultado.telefoneInvalido());
+        assertEquals(3, resultado.semNomeETelefoneInvalido());
+
     }
 }

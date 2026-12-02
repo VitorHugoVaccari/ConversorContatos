@@ -70,11 +70,7 @@ public class ConversaoService {
                 contatosLimpos.add(new Contato(nome.get(), telefone.get()));
             }
         }
-
-        if (contatosLimpos.isEmpty()) {
-            throw new PlanilhaVaziaException("Nenhum contato válido foi encontrado na planilha");
-        }
-
+        
         String vcfs = vcfGerador.gerar(contatosLimpos);
         int gerados = contatosLimpos.size();
 
