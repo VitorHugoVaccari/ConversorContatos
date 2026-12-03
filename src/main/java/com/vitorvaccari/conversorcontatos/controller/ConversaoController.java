@@ -9,6 +9,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 
+import com.vitorvaccari.conversorcontatos.exception.ArquivoNaoEnviadoException;
 import com.vitorvaccari.conversorcontatos.model.ResultadoConversao;
 import com.vitorvaccari.conversorcontatos.service.ConversaoService;
 
@@ -43,6 +44,10 @@ public class ConversaoController {
     @PostMapping("/converter")
     public String converter(@RequestParam("arquivo") MultipartFile arquivo, HttpSession session, Model model)
             throws IOException {
+
+        if (arquivo.isEmpty()) {
+            throw new ArquivoNaoEnviadoException("Escolha uma planilha antes de enviar.");
+        }
 
         ResultadoConversao resultado = conversor.converter(arquivo.getInputStream());
         if (resultado.gerados() > 0) {
