@@ -1,0 +1,121 @@
+* {
+  box-sizing: border-box;
+}
+
+:root {
+  color-scheme: light;
+  --excel-green: #217346;
+  --excel-green-dark: #185c37;
+  --excel-green-soft: #e8f3eb;
+  --excel-border: #c9ddce;
+  --text: #20352a;
+  --muted: #64776b;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  font-family: Arial, sans-serif;
+  color: var(--text);
+  background-color: #f3f8f4;
+  background-image:
+    linear-gradient(rgb(33 115 70 / 5%) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(33 115 70 / 5%) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+.card {
+  width: 100%;
+  max-width: 460px;
+  padding: 24px 20px;
+  border: 1px solid var(--excel-border);
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: 0 12px 35px rgb(24 92 55 / 10%);
+}
+
+h1 {
+  margin: 0 0 8px;
+  font-size: 1.5rem;
+  color: var(--excel-green-dark);
+}
+
+p {
+  margin: 0 0 24px;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 600;
+}
+
+input[type="file"] {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid var(--excel-border);
+  border-radius: 6px;
+  background: #f8fbf8;
+  font: inherit;
+}
+
+input[type="file"]::file-selector-button {
+  margin-right: 12px;
+  padding: 8px 10px;
+  border: 0;
+  border-radius: 4px;
+  color: var(--excel-green-dark);
+  background: var(--excel-green-soft);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+button {
+  width: 100%;
+  margin-top: 20px;
+  padding: 13px 16px;
+  border: 0;
+  border-radius: 6px;
+  color: #fff;
+  background: var(--excel-green);
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 150ms ease-in-out;
+}
+
+button:hover {
+  background: var(--excel-green-dark);
+}
+
+button:focus-visible,
+input[type="file"]:focus-visible {
+  outline: 3px solid #83bd98;
+  outline-offset: 3px;
+}
+
+input[type="file"]::file-selector-button:focus-visible {
+  outline: 2px solid var(--excel-green);
+  outline-offset: 2px;
+}
+
+@media (min-width: 600px) {
+  body {
+    padding: 32px;
+  }
+
+  .card {
+    padding: 32px;
+  }
+
+  h1 {
+    font-size: 1.6rem;
+  }
+}

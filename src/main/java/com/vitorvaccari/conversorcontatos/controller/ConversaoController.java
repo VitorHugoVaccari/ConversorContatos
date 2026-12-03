@@ -22,7 +22,7 @@ public class ConversaoController {
     }
 
     @GetMapping("/")
-    public String uploadDaPlanilhaDeCOntatos() {
+    public String exibirFormulario() {
         return "upload";
     }
 

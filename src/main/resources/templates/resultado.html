@@ -1,0 +1,41 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org" lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Resultado da conversão</title>
+    <link rel="stylesheet" th:href="@{/css/resultado.css}" />
+  </head>
+  <body>
+    <main>
+      <h1 th:if="${resultado.gerados() > 0}">Importação concluída</h1>
+
+      <h1 th:unless="${resultado.gerados() > 0}">
+        Nenhum contato válido foi encontrado
+      </h1>
+
+      <p>
+        <span class="label">Contatos convertidos</span>
+        <strong th:text="${resultado.gerados()}">0</strong>
+      </p>
+      <p>
+        <span class="label">Contatos duplicados</span>
+        <strong th:text="${resultado.duplicados()}">0</strong>
+      </p>
+      <p>
+        <span class="label">Contatos sem nome</span>
+        <strong th:text="${resultado.soSemNome()}">0</strong>
+      </p>
+      <p>
+        <span class="label">Contatos sem telefone válido</span>
+        <strong th:text="${resultado.soTelefoneInvalido()}">0</strong>
+      </p>
+      <p>
+        <span class="label">Sem nome e sem telefone válido</span>
+        <strong th:text="${resultado.semNomeETelefoneInvalido()}">0</strong>
+      </p>
+
+      <a th:href="@{/}">Converter outra planilha</a>
+    </main>
+  </body>
+</html>

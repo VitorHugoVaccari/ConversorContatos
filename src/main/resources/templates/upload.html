@@ -1,13 +1,27 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Upload da planilha de arquivos</title>
-</head>
-<body>
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org" lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Importar contatos</title>
+    <link rel="stylesheet" th:href="@{/css/upload.css}" />
+  </head>
+  <body>
+    <main class="card">
+      <h1>Importar contatos</h1>
+      <p>Selecione sua planilha do Excel para converter os contatos.</p>
 
-    <h1>Upload da planilha de arquivos</h1>
-    
-</body>
+      <form th:action="@{/converter}" method="post" enctype="multipart/form-data">
+        <label for="arquivo">Planilha do Excel</label>
+        <input
+          id="arquivo"
+          type="file"
+          name="arquivo"
+          accept=".xlsx,.xls"
+          required
+        />
+        <button type="submit">Enviar planilha</button>
+      </form>
+    </main>
+  </body>
 </html>
