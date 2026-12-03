@@ -11,14 +11,12 @@
 
 body {
   width: 100%;
-  max-width: 920px;
   min-height: 100vh;
-  margin: 0 auto;
+  margin: 0;
   padding: 16px;
-  display: grid;
-  grid-template-columns: 1fr;
-  align-content: center;
-  gap: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   font-family: Arial, sans-serif;
   color: var(--excel-green-dark);
   background-color: #f3f8f4;
@@ -26,6 +24,15 @@ body {
     linear-gradient(rgb(33 115 70 / 5%) 1px, transparent 1px),
     linear-gradient(90deg, rgb(33 115 70 / 5%) 1px, transparent 1px);
   background-size: 28px 28px;
+}
+
+main {
+  width: 100%;
+  max-width: 920px;
+  display: grid;
+  grid-template-columns: 1fr;
+  align-content: center;
+  gap: 12px;
 }
 
 p {
@@ -88,8 +95,20 @@ a {
   transition: background-color 150ms ease-in-out;
 }
 
+.download-button {
+  min-width: 180px;
+  padding: 14px 24px;
+  border: 1px solid var(--excel-green-dark);
+  box-shadow: 0 4px 12px rgb(24 92 55 / 18%);
+  font-weight: 700;
+}
+
 a:hover {
   background: var(--excel-green-dark);
+}
+
+.download-button:hover {
+  box-shadow: 0 6px 16px rgb(24 92 55 / 24%);
 }
 
 a:focus-visible {
@@ -100,13 +119,16 @@ a:focus-visible {
 @media (min-width: 560px) {
   body {
     padding: 28px;
+  }
+
+  main {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 16px;
   }
 }
 
 @media (min-width: 800px) {
-  body {
+  main {
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 18px;
   }
