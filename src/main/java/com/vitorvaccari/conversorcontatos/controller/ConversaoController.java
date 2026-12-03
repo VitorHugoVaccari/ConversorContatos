@@ -35,6 +35,11 @@ public class ConversaoController {
         return "upload";
     }
 
+    @GetMapping("/ajuda")
+    public String exibirAjuda() {
+        return "ajuda";
+    }
+
     @PostMapping("/converter")
     public String converter(@RequestParam("arquivo") MultipartFile arquivo, HttpSession session, Model model)
             throws IOException {
