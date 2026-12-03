@@ -1,0 +1,59 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org" lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ajuda - Conversor de contatos</title>
+  <link rel="stylesheet" th:href="@{/css/ajuda.css}" />
+</head>
+<body>
+  <main class="help-page">
+    <header class="page-header">
+      <h1>Como usar o conversor de contatos</h1>
+    </header>
+
+    <section class="help-section" aria-labelledby="steps-title">
+      <h2 id="steps-title">Passo a passo</h2>
+      <ol class="steps-list">
+        <li>
+          <strong>Prepare sua planilha.</strong>
+          Salve como Excel (<code>.xlsx</code>). A primeira linha deve ser o cabeçalho,
+          com o <strong>nome</strong> na primeira coluna e o <strong>celular</strong>
+          na segunda. Só a primeira aba é lida.
+        </li>
+        <li>
+          <strong>Envie o arquivo.</strong>
+          Na tela inicial, clique em “Escolher arquivo”, selecione a planilha e clique
+          em “Enviar planilha”.
+        </li>
+        <li>
+          <strong>Confira o resumo.</strong>
+          A tela mostra quantos contatos foram convertidos e quantos ficaram de fora:
+          duplicados, sem nome, com telefone inválido ou com os dois problemas.
+        </li>
+        <li>
+          <strong>Baixe o arquivo.</strong>
+          Se houver contatos convertidos, clique em “Baixar contatos (.vcf)”.
+        </li>
+        <li>
+          <strong>Importe no celular.</strong>
+          Passe o arquivo <code>contatos.vcf</code> para o celular e abra-o para
+          importar os contatos para a agenda.
+        </li>
+      </ol>
+    </section>
+
+    <section class="help-section notes-section" aria-labelledby="notes-title">
+      <h2 id="notes-title">Observações</h2>
+      <ul class="notes-list">
+        <li>Telefones com DDD são aceitos com ou sem o código do país (<code>+55</code>). Telefones sem DDD são recusados.</li>
+        <li>Se o mesmo telefone aparecer mais de uma vez, só o primeiro é mantido.</li>
+        <li>Contatos sem nome ou com telefone inválido não entram no arquivo. Corrija na planilha e envie de novo.</li>
+        <li>Planilhas com senha ou arquivos que não sejam Excel não são aceitos.</li>
+      </ul>
+    </section>
+
+    <a class="back-button" th:href="@{/}">Voltar para o upload</a>
+  </main>
+</body>
+</html>

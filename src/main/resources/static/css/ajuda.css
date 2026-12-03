@@ -1,0 +1,145 @@
+* {
+  box-sizing: border-box;
+}
+
+:root {
+  color-scheme: light;
+  --excel-green: #217346;
+  --excel-green-dark: #185c37;
+  --excel-green-soft: #e8f3eb;
+  --excel-border: #c9ddce;
+  --text: #20352a;
+  --muted: #52665a;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  padding: 16px;
+  display: flex;
+  justify-content: center;
+  font-family: Arial, sans-serif;
+  color: var(--text);
+  background-color: #f3f8f4;
+  background-image:
+    linear-gradient(rgb(33 115 70 / 5%) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(33 115 70 / 5%) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+.help-page {
+  width: 100%;
+  max-width: 760px;
+  margin: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.page-header,
+.help-section {
+  padding: 20px;
+  border: 1px solid var(--excel-border);
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: 0 8px 24px rgb(24 92 55 / 8%);
+}
+
+.page-header {
+  border-left: 5px solid var(--excel-green);
+}
+
+h1,
+h2 {
+  margin: 0;
+  color: var(--excel-green-dark);
+}
+
+h1 {
+  font-size: clamp(1.45rem, 5vw, 1.9rem);
+  line-height: 1.3;
+}
+
+h2 {
+  margin-bottom: 16px;
+  font-size: 1.2rem;
+}
+
+.steps-list,
+.notes-list {
+  margin: 0;
+  padding-left: 22px;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.steps-list li,
+.notes-list li {
+  padding-left: 4px;
+}
+
+.steps-list li + li,
+.notes-list li + li {
+  margin-top: 12px;
+}
+
+.steps-list li::marker,
+.notes-list li::marker {
+  color: var(--excel-green);
+  font-weight: 700;
+}
+
+.steps-list strong {
+  color: var(--text);
+}
+
+code {
+  padding: 2px 5px;
+  border: 1px solid var(--excel-border);
+  border-radius: 4px;
+  color: var(--excel-green-dark);
+  background: #f3f8f4;
+  font-family: Consolas, monospace;
+  font-size: 0.92em;
+}
+
+.back-button {
+  min-height: 46px;
+  padding: 12px 18px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  align-self: flex-start;
+  border-radius: 6px;
+  color: #fff;
+  background: var(--excel-green);
+  font-weight: 600;
+  text-align: center;
+  text-decoration: none;
+  transition: background-color 150ms ease-in-out;
+}
+
+.back-button:hover {
+  background: var(--excel-green-dark);
+}
+
+.back-button:focus-visible,
+.help-link:focus-visible {
+  outline: 3px solid #83bd98;
+  outline-offset: 3px;
+}
+
+@media (min-width: 600px) {
+  body {
+    padding: 32px;
+  }
+
+  .help-page {
+    gap: 20px;
+  }
+
+  .page-header,
+  .help-section {
+    padding: 28px;
+  }
+}

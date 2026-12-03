@@ -103,12 +103,34 @@ button {
   transition: background-color 150ms ease-in-out;
 }
 
+.help-link {
+  min-height: 44px;
+  margin-top: 12px;
+  padding: 11px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--excel-border);
+  border-radius: 6px;
+  color: var(--excel-green-dark);
+  background: var(--excel-green-soft);
+  font-weight: 600;
+  text-align: center;
+  text-decoration: none;
+  transition: background-color 150ms ease-in-out;
+}
+
+.help-link:hover {
+  background: #d7eadc;
+}
+
 button:hover {
   background: var(--excel-green-dark);
 }
 
 button:focus-visible,
-input[type="file"]:focus-visible {
+input[type="file"]:focus-visible,
+.help-link:focus-visible {
   outline: 3px solid #83bd98;
   outline-offset: 3px;
 }
