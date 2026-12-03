@@ -35,7 +35,12 @@
         <strong th:text="${resultado.semNomeETelefoneInvalido()}">0</strong>
       </p>
 
-      <a class="download-button" th:if="${resultado.gerados() > 0}" th:href="@{/baixar}">Baixar</a>
+      <a
+        class="download-button"
+        th:if="${resultado.gerados() > 0}"
+        th:href="@{/baixar}"
+        >Baixar</a
+      >
 
       <a th:href="@{/}">Converter outra planilha</a>
     </main>

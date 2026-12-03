@@ -14,6 +14,7 @@ import org.apache.poi.ss.usermodel.Workbook;
 import org.apache.poi.ss.usermodel.WorkbookFactory;
 import org.springframework.stereotype.Service;
 
+import com.vitorvaccari.conversorcontatos.exception.ArquivoInvalidoException;
 import com.vitorvaccari.conversorcontatos.model.Contato;
 
 @Service
@@ -53,6 +54,8 @@ public class LeitorPlanilhaService {
 
             }
             return contatos;
-        }
+        }  catch (IOException e) {
+    throw new ArquivoInvalidoException("Esse arquivo não parece ser uma planilha do Excel (.xlsx/xls).", e);
+}
     }
 }

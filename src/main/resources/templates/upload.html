@@ -10,6 +10,9 @@
     <main class="card">
       <h1>Importar contatos</h1>
       <p>Selecione sua planilha do Excel para converter os contatos.</p>
+      <p class="error-message" role="alert" th:if="${erro}" th:text="${erro}">
+        mensagem de erro
+      </p>
 
       <form th:action="@{/converter}" method="post" enctype="multipart/form-data">
         <label for="arquivo">Planilha do Excel</label>

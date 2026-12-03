@@ -1,11 +1,13 @@
 package com.vitorvaccari.conversorcontatos.service;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
+import java.nio.charset.StandardCharsets;
 import java.util.List;
 
 import org.apache.poi.ss.usermodel.Row;
@@ -15,6 +17,7 @@ import org.apache.poi.xssf.usermodel.XSSFWorkbook;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
+import com.vitorvaccari.conversorcontatos.exception.ArquivoInvalidoException;
 import com.vitorvaccari.conversorcontatos.model.Contato;
 
 public class LeitorPlanilhaServiceTest {
@@ -114,5 +117,13 @@ public class LeitorPlanilhaServiceTest {
 
             assertEquals("5531955555555", lista.get(0).telefone());
         }
+    }
+
+    @Test
+    void deveFalharQuandoArquivoNaoEhPlanilha() {
+        byte[] bytes = "isso não é uma planilha".getBytes(StandardCharsets.UTF_8);
+    InputStream arquivo = new ByteArrayInputStream(bytes);
+
+    assertThrows(ArquivoInvalidoException.class, () -> leitor.ler(arquivo));
     }
 }
