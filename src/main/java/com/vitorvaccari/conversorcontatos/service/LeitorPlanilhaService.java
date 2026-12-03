@@ -21,7 +21,7 @@ import com.vitorvaccari.conversorcontatos.model.Contato;
 public class LeitorPlanilhaService {
 
     private String lerTelefone(Cell celula, DataFormatter formatador) {
-        if(celula != null && celula.getCellType() == CellType.NUMERIC) {
+        if (celula != null && celula.getCellType() == CellType.NUMERIC) {
             double dCelula = celula.getNumericCellValue();
             long lCelula = (long) dCelula;
             String sCelula = String.valueOf(lCelula);
@@ -54,8 +54,8 @@ public class LeitorPlanilhaService {
 
             }
             return contatos;
-        }  catch (IOException e) {
-    throw new ArquivoInvalidoException("Esse arquivo não parece ser uma planilha do Excel (.xlsx/xls).", e);
-}
+        } catch (IOException e) {
+            throw new ArquivoInvalidoException("Esse arquivo não parece ser uma planilha do Excel (.xlsx/xls).", e);
+        }
     }
 }
