@@ -130,8 +130,8 @@ public class ConversaoServiceTest {
         assertEquals(1, resultado.gerados());
 
         assertEquals(0, resultado.duplicados());
-        assertEquals(1, resultado.semNome());
-        assertEquals(1, resultado.telefoneInvalido());
+        assertEquals(0, resultado.semNome());
+        assertEquals(0, resultado.telefoneInvalido());
         assertEquals(1, resultado.semNomeETelefoneInvalido());
 
         assertTrue(resultado.vcf().contains("FN:João"));
@@ -220,12 +220,12 @@ public class ConversaoServiceTest {
         assertEquals(3, resultado.gerados());
 
         assertEquals(1, resultado.duplicados());
-        assertEquals(2, resultado.semNome());
-        assertEquals(2, resultado.telefoneInvalido());
+        assertEquals(1, resultado.semNome());
+        assertEquals(1, resultado.telefoneInvalido());
         assertEquals(1, resultado.semNomeETelefoneInvalido());
 
         assertEquals(contatos.size(), resultado.gerados() + resultado.duplicados() + resultado.semNome()
-                + resultado.telefoneInvalido() - resultado.semNomeETelefoneInvalido());
+                + resultado.telefoneInvalido() + resultado.semNomeETelefoneInvalido());
 
         assertTrue(resultado.vcf().contains("FN:João"));
         assertTrue(resultado.vcf().contains("TEL;TYPE=CELL:+5531999999999"));
@@ -263,8 +263,8 @@ public class ConversaoServiceTest {
 
         assertEquals("", resultado.vcf());
         assertEquals(0, resultado.duplicados());
-        assertEquals(3, resultado.semNome());
-        assertEquals(3, resultado.telefoneInvalido());
+        assertEquals(0, resultado.semNome());
+        assertEquals(0, resultado.telefoneInvalido());
         assertEquals(3, resultado.semNomeETelefoneInvalido());
 
     }

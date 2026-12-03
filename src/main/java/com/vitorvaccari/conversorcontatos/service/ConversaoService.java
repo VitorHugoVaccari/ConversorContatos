@@ -42,8 +42,8 @@ public class ConversaoService {
         List<Contato> contatosLimpos = new ArrayList<>();
 
         int duplicados = 0;
-        int semNome = 0;
-        int telefoneInvalido = 0;
+        int soSemNome = 0;
+        int soTelefoneInvalido = 0;
         int semNomeETelefoneInvalido = 0;
 
         Set<String> telefonesVistos = new HashSet<>();
@@ -53,15 +53,13 @@ public class ConversaoService {
             Optional<String> telefone = telefoneNormalizer.normalizar(contatoBruto.telefone());
 
             if (nome.isEmpty() && telefone.isEmpty()) {
-                semNome++;
-                telefoneInvalido++;
                 semNomeETelefoneInvalido++;
 
             } else if (nome.isEmpty()) {
-                semNome++;
+                soSemNome++;
 
             } else if (telefone.isEmpty()) {
-                telefoneInvalido++;
+                soTelefoneInvalido++;
 
             } else if (!telefonesVistos.add(telefone.get())) {
                 duplicados++;
@@ -74,7 +72,7 @@ public class ConversaoService {
         String vcfs = vcfGerador.gerar(contatosLimpos);
         int gerados = contatosLimpos.size();
 
-        return new ResultadoConversao(vcfs, gerados, duplicados, semNome, telefoneInvalido,
+        return new ResultadoConversao(vcfs, gerados, duplicados, soSemNome, soTelefoneInvalido,
                 semNomeETelefoneInvalido);
     }
 
