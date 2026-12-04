@@ -32,7 +32,7 @@ public class ConversaoService {
     }
 
     public ResultadoConversao converter(InputStream arquivo) throws IOException {
-
+        
         List<Contato> contatosBrutos = leitorPlanilha.ler(arquivo);
 
         if (contatosBrutos.isEmpty()) {
