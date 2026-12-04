@@ -6,6 +6,7 @@ import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.multipart.MaxUploadSizeExceededException;
 
 import com.vitorvaccari.conversorcontatos.exception.ArquivoInvalidoException;
+import com.vitorvaccari.conversorcontatos.exception.ArquivoNaoEnviadoException;
 import com.vitorvaccari.conversorcontatos.exception.PlanilhaVaziaException;
 
 @ControllerAdvice
@@ -23,6 +24,12 @@ public class ErrosWebHandler {
     @ExceptionHandler(ArquivoInvalidoException.class)
     public String arquivoInvalido(ArquivoInvalidoException e, Model model) {
 
+        model.addAttribute("erro", e.getMessage());
+        return UPLOAD_VIEW;
+    }
+
+    @ExceptionHandler (ArquivoNaoEnviadoException.class) 
+    public String arquivoNaoEnviado(ArquivoNaoEnviadoException e, Model model) {
         model.addAttribute("erro", e.getMessage());
         return UPLOAD_VIEW;
     }

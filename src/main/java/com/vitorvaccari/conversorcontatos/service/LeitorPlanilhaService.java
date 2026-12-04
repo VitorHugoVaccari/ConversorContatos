@@ -39,20 +39,16 @@ public class LeitorPlanilhaService {
             List<Contato> contatos = new ArrayList<>();
 
             for (Row linha : aba) {
-                if (linha.getRowNum() == 0) {
-                    continue;
+                if (linha.getRowNum() != 0) {
+                    String nome = formatador.formatCellValue(linha.getCell(0));
+                    String telefone = lerTelefone(linha.getCell(1), formatador);
+
+                    if (!nome.isBlank() || !telefone.isBlank()) {
+                        contatos.add(new Contato(nome, telefone));
+                    }
                 }
-
-                String nome = formatador.formatCellValue(linha.getCell(0));
-                String telefone = lerTelefone(linha.getCell(1), formatador);
-
-                if (nome.isBlank() && telefone.isBlank()) {
-                    continue;
-                }
-
-                contatos.add(new Contato(nome, telefone));
-
             }
+
             return contatos;
         } catch (IOException e) {
             throw new ArquivoInvalidoException("Esse arquivo não parece ser uma planilha do Excel (.xlsx/xls).", e);
